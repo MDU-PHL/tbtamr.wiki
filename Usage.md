@@ -30,7 +30,8 @@ For reporting in a CPHL it is advisable to only report variants with established
 
 #### Quality 
 
-During validation of the `tbtAMR` tool, we identified two criteria that had a significant impact on the performance of phenotypic inferrence. They were the proportion of _M. tuberculosis_ reads and the media coverage of alignment to the H37rV
+During validation of the `tbtAMR` tool, we identified two criteria that had a significant impact on the performance of phenotypic inferrence. They were the proportion of _M. tuberculosis_ reads and the media coverage of alignment to the H37rV, the default settings for the reporting of variants in `tbtamr` is 80% poportion of _M. tuberculosis_ and median coverage > 40x. These settings can be modified if you chose, using the  `--prop_mtb` and/or `--min_cov` respectively
+
 #### Accessory files
 
 `tbtAMR` tries to be polite and not clog up your system with files you probably don't need to keep under normal circumstances. However, there may be times you would like to keep these files. 
