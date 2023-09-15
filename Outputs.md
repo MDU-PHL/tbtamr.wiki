@@ -20,5 +20,18 @@ If you use the `--keep` flag all `TB-Profiler` intermediate tools will also be k
 |Seq_ID | The name of the sequence |
 |Species | The species determined by `tbtamr`|
 | Phylogenenetic lineage | One of the 9 lineages defined by [Napier et al](https://genomemedicine.biomedcentral.com/articles/10.1186/s13073-020-00817-3)|
-| Drug_name | Variants (Phenotype|Confidence) OR No mechanism identified | 
+| Drug_name | Variants (Phenotype\|Confidence) OR No mechanism identified | 
+|Median genome coverage| median coverage |
+|Percentage reads mapped| percentage of sample reads that aligned to H37rV|
+|Quality | Pass or Fail - depending on the the Median genome coverage and Percentage of reads mapped|
+|Database version | the version of the `tbtamr` database used to generate the results|
+
+#### Species
+
+`tbtamr` is validated to identify 
+* _M. tuberculosis_ senso stricto
+* _M. bovis_ and _M. bovis_ BCG
+* _M. caprae_
+* _M. orygis_
+
 
