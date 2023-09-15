@@ -26,7 +26,7 @@ isolate_name    /path/to/read1.fq.gz    /path/to/read2.fq.gz
 
 #### Reportable vs Non-reportable
 
-For reporting in a CPHL it is advisable to only report variants with established phenotypic outcomes. However, it may also be helpful to capture variant that are not well established, for prospective validation for example. If you wish to capture these variations, you can use `--exclude_not_reportable`. This will report variants with a flag of `not-reportable`.
+For reporting in a CPHL it is advisable to only report variants with established phenotypic outcomes. However, it may also be helpful to capture variant that are not well established, for prospective validation for example. If you do **not** wish to capture these variations, you can use `--exclude_not_reportable`. This will only report variants that are considered well supported, based on validation.
 
 #### Quality 
 
