@@ -11,3 +11,9 @@ In the standard run of `tbtAMR`, the following files will be created for each sa
 
 When running in batch mode you will also see a `tbtamr.csv` file in the run directory, which is a line list of all results from `tbtamr` for all sequences input into the tool.
  
+If you use the `--keep` flag all `TB-Profiler` intermediate tools will also be kept and prefixed with `tb-profiler`
+
+### `tbtamr.csv`
+
+| Column name | Descrition | 
+|:---:|:---:|
