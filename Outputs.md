@@ -18,7 +18,7 @@ If you use the `--keep` flag all `TB-Profiler` intermediate tools will also be k
 | Column name | Descrition | 
 |:---:|:---:|
 |Seq_ID | The name of the sequence |
-|Species | The species determined by `tbtamr`
+|Species | The species determined by `tbtamr`|
 | Phylogenenetic lineage | One of the 9 lineages defined by [Napier et al](https://genomemedicine.biomedcentral.com/articles/10.1186/s13073-020-00817-3)|
-|
+| Drug_name | Variants (Phenotype|Confidence) OR No mechanism identified | 
 
