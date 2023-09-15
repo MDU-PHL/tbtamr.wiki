@@ -34,4 +34,6 @@ If you use the `--keep` flag all `TB-Profiler` intermediate tools will also be k
 * _M. caprae_
 * _M. orygis_
 
+#### Not reportable
 
+If you do not use the `--exclude_not_reportable` some mutations will be reported with `Not reportable` in the confidence space. This indicates that  the mutation reported has been proposed as a resistance conferring mutation - but has not been supported by validation or published experimental work. These may be used in a more research focussed way or to monitor the occurence of these variants in a prospective way.
