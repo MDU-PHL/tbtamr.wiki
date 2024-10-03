@@ -1,5 +1,10 @@
 # tbtAMR
 <img src="https://github.com/MDU-PHL/tbtamr/blob/master/tbtamr_logo_transparent.png" width="100" height="70">
 
-`tbtAMR` was developed to address the need for additional interpretation and validation required for reporting genomic DST for _M. tuberculosis_ in a clinical setting. It leverages [TB-Profiler](https://github.com/jodyphelan/TBProfiler) for identification of variants and matching these to a database. We have also implemented some additional logic to assign resistance levels and confidences, based on our validation (data to come). In addition `tbtamr` outputs a line list and individual reports which can be opened in excel for customisation to your needs.
+## Welcome to the home of `tbtAMR` the newest member of the `tAMR` family of tools - cousin of `abritAMR` 
+
+`tbtAMR` was developed to address the need for a data-driven and flexible solution to inferring DST for _M. tuberculosis_ in a clinical and public health laboratory. 
+
+`tbtAMR` is a very simple idea - users are able to supply at a minimum a vcf file (annotated with snpEff) and either leverage a default amutational catalougue and criteria. Or provide their own catalogues and intepretative criteria in csv format. This means that there is no need for a developer to update logic or databases, which makes updates and therefore reverification much more straightforward and user-firendly in a CPHL setting.
+
 
