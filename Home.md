@@ -15,6 +15,8 @@ Ultimately the new `tbtAMR` was born out of a need to have lightweight tool that
 ### What is `tbtAMR` not?
 
 `tbtAMR` is not 
+* A database or catalogue of mutations (although it can take these as inputs)
+* For any sequences that are NOT _M. tuberculosis_
+* A tool to identify relationships between sequences or samples
 
-* for any 
 For detailed instructions for installation, basic usage and use of your own custom criteria check out the links on the right
