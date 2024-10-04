@@ -15,7 +15,7 @@
 
 Ultimately the new `tbtAMR` was born out of a need to have lightweight tool that could very easily slip into existing pipelines with few dependencies and very little overhead in terms of maintenance. At its core - it does not matter what sequencing technology is used - as long as there is a vcf file that is annotated correctly (for detailed information about vcf specifications please look [here](http://samtools.github.io/hts-specs/) and [here](https://pcingola.github.io/SnpEff/snpeff/inputoutput/)).
 
-By default the assumption is that the format of the vcf file is correct and that annotation has been undertaken by `snpEff` in order to be compatible with the format in which variants are described in  [WHO catalogue version 2](https://www.who.int/publications/i/item/9789240082410). If you want to use a different annotation format you will need to make sure that the catalogue of mutations you use is formatted in the same way. There is more about this in the `Customising your inputs` section.
+By default the assumption is that the format of the vcf file is correct and that annotation has been undertaken by `snpEff` in order to be compatible with the format in which variants are described in  [WHO catalogue version 2](https://www.who.int/publications/i/item/9789240082410). If you want to use a different annotation format you will need to make sure that the catalogue of mutations you use is formatted in the same way. There is more about this in the [`Customising your inputs`](https://github.com/MDU-PHL/tbtamr/wiki/Customising-your-inputs) section.
 
 ### What is `tbtAMR` not?
 
