@@ -30,13 +30,6 @@ _2024-10-03 use the environment.yml file in the root of this repository - until 
 conda env create -f environment.yml
 ```
 
-### add lineage calling
-If you would like to run lineage calling you can install [`pathogenprofiler`](https://github.com/jodyphelan/pathogen-profiler/tree/v4.3.0/pathogenprofiler) into your environment - note that this requires `bcftools`.
-
-```
-conda activate tbtamr
-pip3 install git+https://github.com/MDU-PHL/pathogen-profiler@4.3.0
-```
 
 ## Custom
 
@@ -49,3 +42,19 @@ conda(mamba) create -n tbtamr snpEff
 conda(mamba) activate tbtamr
 pip3 install tbtamr==1.0.2
 ```
+
+
+### `tbtamr` and lineage calling
+
+If you would like to run lineage calling you can install [`pathogenprofiler`](https://github.com/jodyphelan/pathogen-profiler/tree/v4.3.0/pathogenprofiler) into your environment - note that this requires `bcftools`.
+
+```
+conda activate tbtamr
+conda install bcftools (if you use conda to install tbtamr there is NO NEED for this step - only install bcftools if you use the pip3 simple install approach)
+pip3 install git+https://github.com/MDU-PHL/pathogen-profiler@4.3.0
+```
+
+
+
+I have not suggested to install this with conda (which it absolutely can be if that works for you) as some of the dependency versions may clash with the `mutAMR` compatible dependencies. If you wish to use `conda` to install `pathogen-profiler` please be aware that there may be unexpected behaviour
+
