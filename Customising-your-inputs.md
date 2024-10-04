@@ -20,7 +20,7 @@ The VCF file must be generated using an appropriate reference genome. Appropriat
 
 ## Catalogue of mutations
 
-This is a **csv** file and contains information of the mutations that you are interested in detecting in your sequence. Every mutation that you are interested in needs have its own line (see HERE for examples). The following information is REQUIRED:
+This is a **csv** file and contains information of the mutations that you are interested in detecting in your sequence. Every mutation that you are interested in needs have its own line (see [here](https://github.com/MDU-PHL/tbtamr/tree/master/example_criteria) for examples). The following information is REQUIRED:
 
 * A column with the names of **drugs** you are trying to infer resistance to.
 * A column with the **gene name**
@@ -77,7 +77,7 @@ For reporting _M. tuberculosis_ DST the WHO classification is often also supplie
 
 ## Catalogue config file
 
-This is a `.json` file and this is the file that **ties everything together.** It is recommended that you use the example file HERE as a template to ensure that all the relevant fields are supplied. Below is a description of each important key and examples of possible values.
+This is a `.json` file and this is the file that **ties everything together.** It is recommended that you use the example file [here](https://github.com/MDU-PHL/tbtamr/blob/master/example_criteria/db_config_who_v2.json) as a template to ensure that all the relevant fields are supplied. Below is a description of each important key and examples of possible values.
 
 
 ### Describe the catalogue
@@ -117,4 +117,8 @@ There may be times when you use a different catalogue, where variants are expres
 | Key | Description |
 |:---:|:--- |
 |catalogue_variant| This is a list of regex expressions that reflect the values in your vcf file annotation and should be consistent with your catalogue|
+
+# Examples 
+
+You can find examples for all of these criteria files [here](https://github.com/MDU-PHL/tbtamr/tree/master/example_criteria), it is **highly recommended** that you modify these example files to fit your needs.
     
