@@ -1,6 +1,6 @@
 ## pip (simple install)
 
-If you already have annotated vcf files and you do not need to do any variant calling or annotation, you can simply install the basic `tbtAMR` python package. **Please note that this is a bare bones installation and you will not be able to use fastq files or unannotated vcf files.**
+If you already have annotated vcf files and you do not need to do any variant calling or annotation, you can simply install the basic `tbtAMR` python package. **Just to be clear this is a bare bones installation and you will not be able to use fastq files or unannotated vcf files as inputs.**. If you require annotation - please see below.
 
 You will need have python3.10 or greater installed on your system (although management with mamba or conda is also ofcourse possible - actually recommended)
 
@@ -28,4 +28,14 @@ _2024-10-03 use the environment.yml file in the root of this repository - until 
 
 ```
 conda env create -f environment.yml
+```
+
+## Custom (`tbtAMR` + annotation)
+
+In some cases you may have a vcf file - but need annotation (and do not want any of the variant calling dependencies). 
+
+```
+conda(mamba) create -n tbtamr snpEff
+conda(mamba) activate tbtamr
+pip3 install tbtamr==1.0.2
 ```
