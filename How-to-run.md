@@ -16,5 +16,5 @@ Alternatively, you can also just install `snpEff` and `tbtAMR` and described HER
 
 ## A note on lineage calling.
 
-By default, `tbtAMR` does not call lineage for _M. tuberculosis_, you can do this if you like by following the installation instructions HERE and using the `--call_lineage` flag.
+By default, `tbtAMR` does not call lineage for _M. tuberculosis_, you can do this if you like by following the installation instructions [here]() and using the `--call_lineage` flag.
 
