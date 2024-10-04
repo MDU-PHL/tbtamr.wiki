@@ -8,7 +8,7 @@ The way this works is that the files described below allow you to customise:
 - how that result is determined, it may be based on categorical values or single variant values.
 - how the overall profile of the sequence should be reported
 
-### Important - With these criteria it can be thought of like this - `tbtAMR` will report `Susceptible` for all drugs UNLESS you supply a criteria to change that changes that behaviour.
+***Important - With these criteria it can be thought of like this - `tbtAMR` will report `Susceptible` for all drugs UNLESS you supply a criteria to change that changes that behaviour.***
 
 
 # Inputs required
@@ -58,5 +58,19 @@ Table below describes the columns in the interpretation criteria file. Not it do
 | interpretation | Yes | What value should be reported as a consequence of this criteria being evaluated to `True` | 
 | description | Yes | This can be left blank, but may be useful for information purposes to supply a reason why this interpretation has been reported|
 
+## 4. Classification criteria
 
+For reporting _M. tuberculosis_ DST the WHO classification is often also supplied. `tbtAMR` has default criteria that follows the latest WHO criteria, but if you would like to define your own - or have them displayed differently in the outputs you can supply a classification criteria file. These criteria are applied **after** the interpretation criteria have been used to establish to what drugs a sequence exhibits resistance to. Therefore these criteria are based on drug-resistances NOT on genes, mechanisms or variants.
+
+
+| Column name | Description |
+| :---: |:--- |
+| classification |  This is the words you want displayed for each classification|
+|shape | This is where your criteria is dependent upon the number of drug classes in which non-susceptibility is observed. Possible values are `== X`, `> X` , `>= X`, where `X` is the shape/size |
+| drug_class_condition |  The drug class that the drug or drugs fit into `first-line` or leave blank | 
+| required_condition | This is the drug (or drugs) where resistance has been detected. Where multiple drugs are part of the criteria, they should be separated by `&` or `|` |
+| comparator | `tbtAMR` will extract a list of drugs to which the sequence exhibits resistance, this field reflects how the `required_condition` should be assessed against this list. Typically it should be set to `in`|
+| exclusion_comparator | `tbtAMR` will extract a list of drugs to which the sequence exhibits resistance, this field reflects how the `exlusionary_condition` should be assessed against this list. Typically it should be set to `not in`|
+| exlusionary_condition | This criteria is in the list of drugs the sequences exhibits resistance too.|
+| optional_condition | Where a condition is optional, it may be present|
  
