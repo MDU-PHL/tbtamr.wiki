@@ -14,7 +14,34 @@ If you are supplying an annotated VCF as input and have no need for VCF generati
 
 Alternatively, you can also just install `snpEff` and `tbtAMR` and described [here](https://github.com/MDU-PHL/tbtamr/wiki/Installation#tbtamr--annotation) if you want `tbtAMR` to annotate your VCF file.
 
-## A note on lineage calling.
+### A note on lineage calling.
 
 By default, `tbtAMR` does not call lineage for _M. tuberculosis_, you can do this if you like by following the installation instructions [here](https://github.com/MDU-PHL/tbtamr/wiki/Installation#tbtamr-and-lineage-calling) and using the `--call_lineage` flag.
 
+
+# Generating genomic DST using default criteria (based on WHO catalogue V2)
+
+## VCF input
+
+```
+tbtamr predict --vcf sample.vcf.gz -s sample_name
+```
+
+## paired-end reads input
+
+```
+tbtamr full -1 R1.fq.gz -2 R1.fq.gz -s sample_name
+```
+
+# Generating genomic DST using custom criteria
+
+Check out the instructions for defining criteria here, example can also be found here.
+
+```
+tbtamr predict --vcf sample.vcf.gz -s sample_name -c custom_mutational_catalogue.csv -cfg custom_db_config.json -r custom_interpretation_criteria.csv -cr custom_classification_criteria.csv
+```
+OR
+
+```
+tbtamr full -1 R1.fq.gz -2 R1.fq.gz -s sample_name -c custom_mutational_catalogue.csv -cfg custom_db_config.json -r custom_interpretation_criteria.csv -cr custom_classification_criteria.csv
+```
