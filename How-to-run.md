@@ -1,0 +1,20 @@
+# Before you start
+
+`tbtAMR` can take any correctly formatted VCF file - which means that it is sequence platform agnostic. Alternatively, you can also supply Illumina paired-end reads as sqeuence input, providing you have installed `mutAMR` correctly. However when designing and developing `tbtAMR` some assumptions were made. 
+
+- If you are using vcf as input - it is formatted correctly.
+- Annotation was undertaken using snpEff or another annotation tool which adheres to specification found [here](https://pcingola.github.io/SnpEff/adds/VCFannotationformat_v1.0.pdf). If you supply an un-annotated vcf and have snpEff installed, `tbtAMR` will annotate for you (see HERE for installation instructions)
+
+## Is your vcf file correctly formatted?
+There is a standard for generation of VCF files, you can learn more about this [here](http://samtools.github.io/hts-specs/). Most bioinformatics tools will (should) follow this standard, if the tool you are using does not - there is no guarantee that `tbtAMR` behaviour will be as expected. Basic checks will be undertaken to ensure that your VCF is correct and if obvious issues are detected `tbtAMR` will error and ask you to check your inputs. However, if you are using a tool that does not follow this standard, but generates a file that mostly looks correct, `tbtAMR` may not detect the difference, it will appear to run correctly but the outputs may be unexpected or incorrect. If this is the case, please check your VCF generation and make sure that it follows the above linked specifications.
+
+## Have you installed `tbtAMR` to run the way you want to run?
+
+If you are supplying an annotated VCF as input and have no need for VCF generation or annotation, you can just install `tbtAMR` as describe HERE. However, if you would like to supply paired-end fastq files as input, you will need to make sure that you have installed `tbtAMR` as descibed HERE.
+
+Alternatively, you can also just install `snpEff` and `tbtAMR` and described HERE if you want `tbtAMR` to annotate your VCF file.
+
+## A note on lineage calling.
+
+By default, `tbtAMR` does not call lineage for _M. tuberculosis_, you can do this if you like by following the installation instructions HERE and using the `--call_lineage` flag.
+
