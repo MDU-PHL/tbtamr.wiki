@@ -29,7 +29,7 @@ This is a **csv** file and contains information of the mutations that you are in
 
 It does not matter really what you call these columns, you will supply this information in the `catalogue config` file (see below). Furthermore you are welcome to have additional columns as well that you may use in the interpretative criteria file to provide more control.
 
-## 3. Interpretative criteria file
+## 3. Interpretative criteria
 
 This is perhaps the most challenging file to construct/understand. This is where the 'magic' happens. This is also a **csv** file and in this file you will describe how variants should be interpreted.
 
@@ -60,7 +60,7 @@ Table below describes the columns in the interpretation criteria file. Not it do
 
 ## 4. Classification criteria
 
-For reporting _M. tuberculosis_ DST the WHO classification is often also supplied. `tbtAMR` has default criteria that follows the latest WHO criteria, but if you would like to define your own - or have them displayed differently in the outputs you can supply a classification criteria file. These criteria are applied **after** the interpretation criteria have been used to establish to what drugs a sequence exhibits resistance to. Therefore these criteria are based on drug-resistances NOT on genes, mechanisms or variants.
+For reporting _M. tuberculosis_ DST the WHO classification is often also supplied. `tbtAMR` has default criteria that follows the latest WHO criteria, but if you would like to define your own - or have them displayed differently in the outputs you can supply a classification criteria file (also a **csv** file). These criteria are applied **after** the interpretation criteria have been used to establish to what drugs a sequence exhibits resistance to. Therefore these criteria are based on drug-resistances NOT on genes, mechanisms or variants.
 
 
 | Column name | Description |
@@ -74,3 +74,47 @@ For reporting _M. tuberculosis_ DST the WHO classification is often also supplie
 | exlusionary_condition | This criteria is in the list of drugs the sequences exhibits resistance too.|
 | optional_condition | Where a condition is optional, it may be present|
  
+
+## 5. Catalogue config file
+
+This is a `.json` file and this is the file that **ties everything together.** It is recommended that you use the example file HERE as a template to ensure that all the relevant fields are supplied. Below is a description of each important key and examples of possible values.
+
+
+### Describe the catalogue
+
+| Key | Description | Example |
+|:---:|:--- | :---|
+|gene_name_col | The column in your catalogue where the gene names are listed | `gene` |
+|variant_col| The column in your catalogue where the variants are listed | `variant` |
+|drug_name_col| The column in your catalogue where the drug names are listed | `drug` |
+|confidence_column| The column in your catalogue where confendence levels are listed, as stated above - these don't NEED to be condfidences as such - but they do need to be categories that can group variants | `FINAL CONFIDENCE GRADING`|
+
+### Describe the confidence category and resistance levels
+| Key | Description |
+|:---:|:--- |
+|confidence_levels| This itself a dictionary, with each key being a confidence (or category) and the key being its order of precendence (lower the number higher the precedence. ie The value that indicates the highest confidence should have the lowest number and so on - only include levels which will be reported.| 
+|confidence_key| The confidence key should describe what values you want to appear in the output of tbtamr. If you don not want these to change just repeat the value.|
+|resistance_levels|The levels of resistance that should be reported - these should be consistent with values in your rules and classification rules files, values that have the lowest value indicate the higher resistance level where more than one value is supplied.|
+ 
+### Describe the drugs
+
+| Key | Description |
+|:---:|:--- |
+|drugs_to_infer| A list of drugs you wish to infer on - these must be contained in your catalogue|
+|drugs_to_report | A list of drugs you wish to report in the finalised output of tbtamr split into `first-line` and `other` - these must be contained in your catalogue|
+
+### Cascade reporting
+
+Where you have selected to use a cascade reporting structure, you will define here the default drugs and then increasing levels.
+
+| Key | Description |
+|:---:|:--- |
+|cascade_reporting|Group drugs for casecade reporting structure. This should have drugs grouped in order of reporting - this grouping does not need to have any relationship to drug classification or who criteria and is only representative of the order the user wishes to report. There must be a `default` set of drugs that will appear in all reports, followed by increasing levels as `levelX`. Within the `levelX` key there will be two keys required `resistance_to_any` - which determines what resistances will trigger this level and then `report` which is what genes to report at this level|
+
+### Variant format
+
+There may be times when you use a different catalogue, where variants are expressed in a format not consistent with WHO v2 catalogue. If this is the case - you need to ensure that the annotation format of you VCF is consistent with the pattern in your catalogue. If you _do_ decide to go down this route, you will need to supply the format of your variant, so that it can be checked with your catalogue. If these do not match `tbtAMR` will error and not report DST.
+| Key | Description |
+|:---:|:--- |
+|catalogue_variant| This is a list of regex expressions that reflect the values in your vcf file annotation and should be consistent with your catalogue|
+    
