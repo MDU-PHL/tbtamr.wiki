@@ -30,7 +30,17 @@ _2024-10-03 use the environment.yml file in the root of this repository - until 
 conda env create -f environment.yml
 ```
 
-## Custom (`tbtAMR` + annotation)
+### add lineage calling
+If you would like to run lineage calling you can install [`pathogenprofiler`](https://github.com/jodyphelan/pathogen-profiler/tree/v4.3.0/pathogenprofiler) into your environment - note that this requires `bcftools`.
+
+```
+conda activate tbtamr
+pip3 install git+https://github.com/MDU-PHL/pathogen-profiler@4.3.0
+```
+
+## Custom
+
+### `tbtAMR` + annotation
 
 In some cases you may have a vcf file - but need annotation (and do not want any of the variant calling dependencies). 
 
