@@ -69,7 +69,7 @@ OR
 tbtamr annotate --vcf sample.vcf.gz -s sample_name
 ```
 
-# Search your database for variant information
+# Search your catalogue for variant information
 
 `tbtAMR` also allows you to quickly peruse your catalogue - which can be useful if you don't want to break excel and you have a large catalogue.
 
