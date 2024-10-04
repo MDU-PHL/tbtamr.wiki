@@ -56,3 +56,16 @@ OR
 ```
 tbtamr annotate --vcf sample.vcf.gz -s sample_name
 ```
+
+# Add phylogenetic lineage to outputs
+
+Please make sure that you have installed `pathogen-profiler` as described [here](https://github.com/MDU-PHL/tbtamr/wiki/Installation#tbtamr-and-lineage-calling).
+
+```
+tbtamr predict --vcf sample.vcf.gz -s sample_name --call_lineage
+```
+OR
+
+```
+tbtamr full -1 R1.fq.gz -2 R1.fq.gz -s sample_name --call_lineage
+```
