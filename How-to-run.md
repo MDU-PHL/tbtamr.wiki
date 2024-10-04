@@ -35,7 +35,7 @@ tbtamr full -1 R1.fq.gz -2 R1.fq.gz -s sample_name
 
 # Generating genomic DST using custom criteria
 
-Check out the instructions for defining criteria here, example can also be found here.
+Check out the instructions for defining criteria [here](https://github.com/MDU-PHL/tbtamr/wiki/Customising-your-inputs), example files can also be found [here](https://github.com/MDU-PHL/tbtamr/blob/master/example_criteria/db_config_who_v2.json).
 
 ```
 tbtamr predict --vcf sample.vcf.gz -s sample_name -c custom_mutational_catalogue.csv -cfg custom_db_config.json -r custom_interpretation_criteria.csv -cr custom_classification_criteria.csv
@@ -44,4 +44,15 @@ OR
 
 ```
 tbtamr full -1 R1.fq.gz -2 R1.fq.gz -s sample_name -c custom_mutational_catalogue.csv -cfg custom_db_config.json -r custom_interpretation_criteria.csv -cr custom_classification_criteria.csv
+```
+# Use `tbtAMR` to generate annotated VCF file (no DST)
+
+It is unclear why you may want to do this - but the functionality is here for you if you want to use it
+
+```
+tbtamr fq2vcf -1 R1.fq.gz -2 R1.fq.gz -s sample_name
+```
+OR
+```
+tbtamr annotate --vcf sample.vcf.gz -s sample_name
 ```
