@@ -47,7 +47,7 @@ tbtamr full -1 R1.fq.gz -2 R1.fq.gz -s sample_name --call_lineage
 
 # Generating genomic DST using custom criteria
 
-Check out the instructions for defining criteria [here](https://github.com/MDU-PHL/tbtamr/wiki/Customising-your-inputs), example files can also be found [here](https://github.com/MDU-PHL/tbtamr/blob/master/example_criteria/db_config_who_v2.json).
+Check out the instructions for defining criteria [here](https://github.com/MDU-PHL/tbtamr/wiki/Customising-your-inputs), example files can also be found [here](https://github.com/MDU-PHL/tbtamr/blob/master/example_criteria).
 
 ```
 tbtamr predict --vcf sample.vcf.gz -s sample_name -c custom_mutational_catalogue.csv -cfg custom_db_config.json -r custom_interpretation_criteria.csv -cr custom_classification_criteria.csv
@@ -81,3 +81,16 @@ If you are using a custom catalogue - you will need to do
 ```
 tbtamr search -q some_query -c custom_mutational_catalogue.csv -cfg custom_db_config.json
 ```
+
+# Output files
+
+`tbtAMR` will output two files as standard. 
+
+1. The first is `tbtamr_results.csv`. This is essentially the raw output of your interpretative criteria, this may include reportable and non-reportable results (depending on how the interpretative criteria and catalogue configuration are set up).
+
+2. The second file is `tbtamr_linelist_report.csv`. This file is a filtered version of what is in the `tbtamr_results.csv`, with only results deemed appropriate for reporting (as defined by the interpretative criteria and catalogue configuration).
+
+If you have added the `--cascade` flag, and have `cascade_reporting` set up in the catalogue configuration, a 3rd file will be created
+3. `tbtamr_linelist_cascade_report.csv`, this is a further filtered version of the linelist report, with specific drugs reported based on the resistance profile detected. For more information see [here](https://github.com/MDU-PHL/tbtamr/wiki/Cascade-reporting) and [here](https://github.com/MDU-PHL/tbtamr/wiki/Customising-your-inputs#cascade-reporting).
+
+Note all output files are designed to be simple **csv** to allow for straightforward management and incorporation into LIMS. `tbtAMR` does not make any assumptions as to how the reports should appear or be communicated.
