@@ -23,6 +23,7 @@ By default the assumption is that the format of the vcf file is correct and that
 * A database or catalogue of mutations (although it can take these as inputs)
 * For any sequences that are NOT _M. tuberculosis_
 * A tool to identify relationships between sequences or samples
+* A report generator - `tbtAMR` provides results in a way that can be easily incorporated into LIMS.
 
 
 For detailed instructions for installation, basic usage and use of your own custom criteria check out the links on the right
