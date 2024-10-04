@@ -10,11 +10,11 @@ There is a standard for generation of VCF files, you can learn more about this [
 
 ## Have you installed `tbtAMR` to run the way you want to run?
 
-If you are supplying an annotated VCF as input and have no need for VCF generation or annotation, you can just install `tbtAMR` as describe HERE. However, if you would like to supply paired-end fastq files as input, you will need to make sure that you have installed `tbtAMR` as descibed HERE.
+If you are supplying an annotated VCF as input and have no need for VCF generation or annotation, you can just install `tbtAMR` as describe [here](https://github.com/MDU-PHL/tbtamr/wiki/Installation#pip-simple-install). However, if you would like to supply paired-end fastq files as input, you will need to make sure that you have installed `tbtAMR` as descibed [here](https://github.com/MDU-PHL/tbtamr/wiki/Installation#bioconda-recommended).
 
-Alternatively, you can also just install `snpEff` and `tbtAMR` and described HERE if you want `tbtAMR` to annotate your VCF file.
+Alternatively, you can also just install `snpEff` and `tbtAMR` and described [here](https://github.com/MDU-PHL/tbtamr/wiki/Installation#tbtamr--annotation) if you want `tbtAMR` to annotate your VCF file.
 
 ## A note on lineage calling.
 
-By default, `tbtAMR` does not call lineage for _M. tuberculosis_, you can do this if you like by following the installation instructions [here]() and using the `--call_lineage` flag.
+By default, `tbtAMR` does not call lineage for _M. tuberculosis_, you can do this if you like by following the installation instructions [here](https://github.com/MDU-PHL/tbtamr/wiki/Installation#tbtamr-and-lineage-calling) and using the `--call_lineage` flag.
 
