@@ -32,6 +32,18 @@ tbtamr predict --vcf sample.vcf.gz -s sample_name
 ```
 tbtamr full -1 R1.fq.gz -2 R1.fq.gz -s sample_name
 ```
+## Add phylogenetic lineage to outputs
+
+Please make sure that you have installed `pathogen-profiler` as described [here](https://github.com/MDU-PHL/tbtamr/wiki/Installation#tbtamr-and-lineage-calling).
+
+```
+tbtamr predict --vcf sample.vcf.gz -s sample_name --call_lineage
+```
+OR
+
+```
+tbtamr full -1 R1.fq.gz -2 R1.fq.gz -s sample_name --call_lineage
+```
 
 # Generating genomic DST using custom criteria
 
@@ -57,15 +69,15 @@ OR
 tbtamr annotate --vcf sample.vcf.gz -s sample_name
 ```
 
-# Add phylogenetic lineage to outputs
+# Search your database for variant information
 
-Please make sure that you have installed `pathogen-profiler` as described [here](https://github.com/MDU-PHL/tbtamr/wiki/Installation#tbtamr-and-lineage-calling).
-
-```
-tbtamr predict --vcf sample.vcf.gz -s sample_name --call_lineage
-```
-OR
+`tbtAMR` also allows you to quickly peruse your catalogue - which can be useful if you don't want to break excel and you have a large catalogue.
 
 ```
-tbtamr full -1 R1.fq.gz -2 R1.fq.gz -s sample_name --call_lineage
+tbtamr search -q rpoB_p.Ser540Leu rpoB_p.Ser540Ala
+```
+If you are using a custom catalogue - you will need to do 
+
+```
+tbtamr search -q some_query -c custom_mutational_catalogue.csv -cfg custom_db_config.json
 ```
