@@ -29,7 +29,7 @@ You can use `conda` to install the full `tbtAMR` package. This installation allo
 conda (or mamba) create -n tbtamr tbtamr
 conda activate tbtamr 
 tbtamr -v
-> 2.0.2
+> 1.0.1
 ```
 
 
