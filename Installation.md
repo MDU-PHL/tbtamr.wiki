@@ -53,7 +53,7 @@ If you would like to run lineage calling you can install [`pathogenprofiler`](ht
 ```
 conda activate tbtamr
 conda install bcftools (if you use conda to install tbtamr there is NO NEED for this step - only install bcftools if you use the pip3 simple install approach)
-pip3 install git+https://github.com/MDU-PHL/pathogen-profiler@4.3.0
+pip3 install git+https://github.com/jodyphelan/pathogen-profiler@v4.3.0
 ```
 
 
